@@ -75,6 +75,8 @@ a:hover { text-decoration: underline; }
   color: var(--muted); font-size: 0.78rem; border: 1px solid var(--line);
   border-radius: 999px; padding: 4px 10px;
 }
+.socials a { display: inline-flex; align-items: center; gap: 6px; }
+.socials a i { font-size: 0.9em; }
 .socials a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 .bio { margin: 22px 0 0; }
 .bio p { margin: 0 0 16px; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
