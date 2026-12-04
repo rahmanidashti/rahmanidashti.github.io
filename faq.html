@@ -23,6 +23,7 @@
     <h1 class="page-title">FAQ</h1>
     <nav class="toc" aria-label="On this page">
       <a href="#application-materials">Application materials</a>
+      <a href="#doing-good-research">Doing good research</a>
       <a href="#research-opportunities">Research opportunities</a>
       <a href="#working-with-me">Working with me</a>
       <a href="#office-hours">Office hours</a>
@@ -36,6 +37,13 @@
       <li><a href="https://akariasai.github.io/faq/">Akari Asai</a></li>
       <!-- TODO: Omar Khattab application materials link -->
       <li><a href="#">Omar Khattab</a></li>
+    </ul>
+
+    <h2 class="section-title" id="doing-good-research">Doing good research</h2>
+    <p>Getting into a PhD is the start, not the finish line. The questions that matter most come next: how do you choose a problem worth spending the next few years on, and how do you turn an idea into something other people can build on? There's no single right answer, and every researcher you admire once stood exactly where you are now, unsure which problem to pick. What helps is learning from people who have thought carefully about these questions.</p>
+    <p>I'm collecting advice like this for students finding their feet in research. Over time, I may add notes from my own PhD here too.</p>
+    <ul>
+      <li><strong><a href="https://github.com/okhat/blog/blob/main/2024.09.impact.md">On Impactful AI Research</a></strong> by Omar Khattab. Drawing on his work on ColBERT and DSPy, Omar explains how to recognise a promising research problem and grow an open-source project beyond its first paper.</li>
     </ul>
 
     <h2 class="section-title" id="research-opportunities">Research opportunities</h2>
@@ -89,5 +97,30 @@
   </main>
   <footer class="site-footer">© 2026 Hossein A. Rahmani</footer>
 </div>
+<script>
+  // Highlight the in-page menu link for the section currently being read.
+  (() => {
+    const links = [...document.querySelectorAll('.toc a')];
+    const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+    let queued = false;
+    let clicked = null; // a link the reader clicked stays highlighted until they scroll themselves
+    links.forEach((a, i) => a.addEventListener('click', () => { clicked = i; update(); }));
+    ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => { clicked = null; }, { passive: true }));
+    function update() {
+      queued = false;
+      let current = -1;
+      const line = Math.max(160, innerHeight * 0.35);
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= line) current = i; });
+      if (clicked !== null) current = clicked;
+      links.forEach((a, i) => {
+        a.classList.toggle('is-active', i === current);
+        if (i === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+    }
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  })();
+</script>
 </body>
 </html>

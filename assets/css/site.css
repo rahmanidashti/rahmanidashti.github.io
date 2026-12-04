@@ -208,6 +208,23 @@ a:hover { text-decoration: underline; }
 }
 .toc a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 [id] { scroll-margin-top: 24px; }
+/* Wide screens: the in-page menu becomes a fixed side menu in the left margin */
+@media (min-width: 1300px) {
+  .toc {
+    position: fixed; top: 112px; left: calc(50% - 460px - 196px); width: 180px;
+    flex-direction: column; flex-wrap: nowrap; gap: 0; margin: 0;
+  }
+  .toc::before {
+    content: "On this page"; font-size: 0.68rem; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--faint); font-weight: 600; margin: 0 0 10px;
+  }
+  .toc a {
+    border: 0; border-left: 2px solid var(--line); border-radius: 0;
+    padding: 5px 0 5px 12px; font-size: 0.85rem; line-height: 1.35;
+  }
+  .toc a:hover { color: var(--text); border-left-color: var(--muted); }
+  .toc a.is-active { color: var(--accent); border-left-color: var(--accent); }
+}
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-sub { font-family: var(--serif); font-style: italic; color: var(--muted); margin: -4px 0 18px !important; }
 .cta {
