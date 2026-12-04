@@ -82,6 +82,11 @@ a:hover { text-decoration: underline; }
 .bio p { margin: 0 0 16px; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .bio p:last-child { margin-bottom: 0; }
 .bio strong { font-weight: 600; }
+.bio p.callout {
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  border-left: 3px solid var(--accent); border-radius: 10px;
+  padding: 14px 18px; margin-top: 24px; text-align: left;
+}
 
 /* Page headings */
 .page-title {
