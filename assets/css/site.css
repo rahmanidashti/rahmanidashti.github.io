@@ -201,6 +201,7 @@ a:hover { text-decoration: underline; }
 .prose p { margin: 0 0 16px; }
 .prose ul, .prose ol { margin: 0 0 16px; padding-left: 1.2em; }
 .prose li { margin: 0 0 10px; }
+.prose li > ul { margin: 8px 0 0; }
 .prose strong { font-weight: 600; }
 .section-title {
   font-family: var(--serif); font-size: 1.4rem; font-weight: 600;
